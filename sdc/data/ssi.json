@@ -1,0 +1,5 @@
+[
+  {"counterparty_id": "CP-001", "name": "Harbourline Capital (synthetic)", "custodian_bic": "CITIGB2LXXX", "place_of_settlement": "DTCYUS33", "account": "40011122233344", "last_updated": "2026-11-02"},
+  {"counterparty_id": "CP-002", "name": "Eastgate Asset Management (synthetic)", "custodian_bic": "BNYMUS33XXX", "place_of_settlement": "DTCYUS33", "account": "50022233344455", "last_updated": "2026-10-15"},
+  {"counterparty_id": "CP-003", "name": "Silverfield Investments (synthetic)", "custodian_bic": "CHASGB2LXXX", "place_of_settlement": "CRSTGB22", "account": "60033344455566", "last_updated": "2026-12-01"}
+]

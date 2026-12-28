@@ -1,0 +1,8 @@
+[
+  {"trade_id": "T-100001", "isin": "US0378331005", "side": "BUY", "quantity": 10000, "price": 189.40, "currency": "USD", "trade_date": "2026-12-23", "settlement_date": "2026-12-24", "counterparty_id": "CP-001", "accounts": ["ACC-A1"]},
+  {"trade_id": "T-100002", "isin": "US5949181045", "side": "SELL", "quantity": 50000, "price": 412.10, "currency": "USD", "trade_date": "2026-12-23", "settlement_date": "2026-12-24", "counterparty_id": "CP-002", "accounts": ["ACC-B1", "ACC-B2", "ACC-B3"]},
+  {"trade_id": "T-100003", "isin": "XS1234567890", "side": "BUY", "quantity": 2000000, "price": 101.52, "currency": "EUR", "trade_date": "2026-12-22", "settlement_date": "2026-12-24", "counterparty_id": "CP-001", "accounts": ["ACC-A2"]},
+  {"trade_id": "T-100004", "isin": "IE00B4L5Y983", "side": "BUY", "quantity": 25000, "price": 98.75, "currency": "USD", "trade_date": "2026-12-23", "settlement_date": "2026-12-24", "counterparty_id": "CP-003", "accounts": ["ACC-C1"]},
+  {"trade_id": "T-100005", "isin": "US88160R1014", "side": "SELL", "quantity": 8000, "price": 251.00, "currency": "USD", "trade_date": "2026-12-21", "settlement_date": "2026-12-22", "counterparty_id": "CP-002", "accounts": ["ACC-B1"]},
+  {"trade_id": "T-100006", "isin": "US0231351067", "side": "BUY", "quantity": 1500, "price": 225.30, "currency": "USD", "trade_date": "2026-12-23", "settlement_date": "2026-12-24", "counterparty_id": "CP-003", "accounts": ["ACC-C2"]}
+]
