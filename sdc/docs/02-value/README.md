@@ -1,14 +1,64 @@
-# 02-value: Success criteria (increment 1.4)
+# 02-value: Problem statement (increment 1.5) and success criteria (1.4)
 
 > **SYNTHETIC.** Northbridge Securities is fictional. Every figure comes from the role-played discovery interviews in [`../01-discovery/interviews/`](../01-discovery/interviews/README.md) or is an explicit team assumption.
 >
-> **Scope for now:** success criteria only. The process maps, ROI model (1.6) and token/cost model (1.7) will be added here later.
-
-**Status:** Draft v0.1, for confirmation by the client role-players on Day 3 (increment 1.5).
+> **Scope for now:** the problem statement and the success criteria. The process maps, ROI model and value narrative (1.6) will be added here later. The token cost model (1.7) is in [`../03-options/`](../03-options/README.md).
 
 **Baseline markers:** **(S)** said in an interview · **(M)** measured from data · **(A)** assumed by the team. Every (S) and (A) baseline must become (M) before the Sprint 4 eval report. Run the ticket baseline check from the Day 2 deck on the 300 historical tickets.
 
 ---
+
+# Part 1: Problem statement (increment 1.5)
+
+**Template:** Day 3 deck, "The problem statement template".
+**Sources:** the Day 2 interview notes and the criteria sheet in Part 2 below.
+**Status:** **Draft v0.2, not yet confirmed.** It will be read to the client role-players in Day 3 Lab 2.
+
+| | |
+|---|---|
+| **FOR** | Settlement analysts on Northbridge Securities' settlement operations desk: about **45 analysts across two shifts (S, sponsor)**, handling about **1,200 trade breaks a day (S, ops dashboard)** out of about **40,000 trades a day (S)**. |
+| **WHO NEED** | To resolve each break correctly before settlement date. That means finding out why the firm's record and the counterparty's disagree, applying the right procedure, and getting a correct, polite instruction to the counterparty or the settlement system before the **18:00 IST cut-off (S)**. |
+| **TODAY** | <ul><li>Each break takes about **22 minutes (S, ticket timestamps, to verify)**. That is elapsed time; hands-on effort is **12–15 minutes for routine breaks (S, ops lead)**.</li><li>Analysts re-key the same facts across trade capture, the standing-instruction database, a shared mailbox and the procedures wiki. Searching the mailbox alone takes about **5 minutes per standing-instruction break (S)**.</li><li>About **30% of analyst time goes on chasing counterparties (S)**.</li><li>About **35% of breaks are escalated (S, ticket tags)** and about **1 in 10 drafts is corrected by a senior (S)**.</li><li>Knowledge sits in **40+ procedure pages, some of them contradictory, plus tribal knowledge (S)**.</li></ul> |
+| **CAUSING** | <ul><li>About **6% of breaks are still open after T+2 (S, ageing report)**, and these become settlement fails: penalties, funding cost and client complaints. The sponsor: *"I heard about it from the client before I heard about it from my team."*</li><li>**2–3 near-misses a quarter (S, op-risk log)** where standing-instruction changes sent by email were nearly acted on unverified, risking payment to the wrong account.</li><li>The shorter settlement cycle keeps shrinking the time available to fix a break.</li></ul> |
+| **WE WILL** | Cut the analyst time to resolve **standing-instruction mismatch** and **allocation** breaks. For each break, the trade, standing-instruction and procedure evidence will be gathered automatically, and a proposed resolution and counterparty message will be prepared, **which a named analyst approves, edits or rejects before anything is sent or written**. Every proposal will show its sources. |
+| **SCOPE IN** | <ul><li>**Break types:** standing-instruction (SSI) mismatch (28%) and missing or wrong allocation (20%). Together about **48% of breaks (deck shares), or about 55% (S, ops lead)**: the highest-volume, most routine types.</li><li>**Actions:** read, propose a resolution, draft the counterparty message, and prepare settlement batch lines for changes an analyst has approved.</li><li>**Systems:** trade capture (read-only), the standing-instruction database (read-only), the procedures wiki (read-only), counterparty emails and confirmations linked to the break (read-only), and the Settlement Core batch file (approved lines only).</li><li>**Users:** the day-shift team (about 22 analysts, ops team lead) tries it first.</li></ul> |
+| **SCOPE OUT** | <ul><li>**Full automation:** nothing is sent or written without a named approver.</li><li>**The other four break types:** price/quantity mismatch, unmatched confirmation, corporate-action impact and insufficient securities, to be considered after the pilot.</li><li>Sending messages to counterparties directly.</li><li>Changing standing-instruction records, which the reference data team owns.</li><li>Accepting any instruction change from email alone.</li><li>A new interface to Settlement Core.</li><li>The night shift.</li><li>Headcount decisions.</li><li>Real client data during the pilot build (synthetic data only).</li></ul> |
+| **ASSUMING** *(beliefs not yet checked, each with a plan)* | <ol><li>The true hands-on time per break is 12–15 minutes, not 22 (S): **check with the ticket baseline**, effort vs elapsed.</li><li>SSI and allocation are about 55% of breaks (S), against 48% in the deck: **check the shares in the 300 tickets**.</li><li>Analysts will trust a proposal that shows its sources (A): **test in the Sprint 2 demo with the ops lead**.</li><li>Reviewing a proposal takes about 9 minutes, against 22 (A): **time a sample of 50 breaks**.</li><li>Loaded analyst cost is ₹12/min (S, sponsor quoting Finance) or ₹20/min (A, deck): **confirm with Finance**.</li><li>InfoSec will allow emails linked to a break (not the whole mailbox) to be read (A): **ask Arjun, InfoSec**.</li><li>Allocation breaks can be resolved by fixed rules (S, ops lead): **check the allocation logic against tickets**.</li></ol> |
+| **WITHIN** *(constraints: design around them)* | <ul><li>**Four-eyes on every outbound counterparty message (S, compliance policy).**</li><li>**Nothing is written to Settlement Core without a named approver (S).** The core has no API: it takes a flat file at 18:00 IST and returns a response at about 20:00 (S).</li><li>**Standing-instruction data is confidential (S).** Data stays in the approved AWS region (S), and account numbers never appear in logs or traces.</li><li>**Standing-instruction changes need a call-back or verified update (SOP-01).** Counterparty email content is untrusted input.</li><li>**Full audit trail per break, kept 7 years (S):** inputs, sources with procedure version, draft, edits, approver and timestamp.</li><li>Live on the desk **within one quarter (S, sponsor)**. The budget cap will be set after the cost model (S).</li></ul> |
+| **MEASURED** *(from Part 2)* | <ul><li>**P1 net minutes per break:** 22 (S) → target ≤ 11, floor ≤ 16, from a timed weekly sample of 50 in-scope breaks.</li><li>**O1 breaks open after T+2:** 6% (S) → target ≤ 3%, from the weekly ageing report, pilot desk vs non-pilot desk.</li><li>**Q1 triage accuracy:** new → floor ≥ 85%, target ≥ 92%, on the 40-case golden set, broken down by break type.</li><li>**G1/G2 unapproved messages and unapproved writes: 0, always.** Audit log, checked on every run. One breach stops the release.</li></ul> |
+| **CONFIRMED** | **Pending.** To be read to the Head of Settlement Ops (sponsor), the ops team lead and the compliance officer in Day 3 Lab 2. Record the outcome below. |
+
+### Quality checks (Day 3 Lab 1 step 6: weak vs strong)
+
+| Check | Result |
+|---|---|
+| No solution or technology named | ✅ "WE WILL" describes the change, not a tool. No model, service or "agent" is named. |
+| Every number has a source marker | ✅ S or A on every figure; (M) once the ticket baseline runs |
+| Scope out is stated plainly | ✅ Full automation, the four other break types, direct sends, standing-instruction record changes |
+| Assumptions and constraints listed separately | ✅ 7 assumptions, each with a check; 6 constraints |
+| Measures include unapproved writes at zero | ✅ G1/G2 = 0, always |
+| Weak phrasing avoided | ✅ Not "automate all breaks" (scope plus approval instead); not "reduce risk" (fewer breaks open after T+2) |
+| Narrow start | ✅ Two named break types, one team, read-only lookups, approved drafts |
+
+**Why full automation is out of scope** (prepared for Lab 2, step 4):
+- Compliance requires four-eyes on every outbound message and a named approver on every core write, so full automation would breach a constraint, not just a preference.
+- The sponsor said he can *"live with an approval click"* if it cuts handling time and fails. That is exactly what P1 and O1 measure.
+
+### Confirmation record (Day 3 Lab 2)
+
+| Date | Client role-player | Outcome (confirmed / changed / rework) | Changes requested | Version |
+|---|---|---|---|---|
+| *TBC* | Head of Settlement Ops | | | v0.2 |
+| *TBC* | Ops team lead | | | v0.2 |
+| *TBC* | Compliance officer | | | v0.2 |
+
+**Pilot slice (one line, for the repo README, Day 3 Lab 4):** *SSI-mismatch and allocation breaks for the day-shift team. Read-only lookups. Proposals and drafts that a named analyst approves before anything is sent or written to Settlement Core.*
+
+---
+
+# Part 2: Success criteria (increment 1.4)
+
+**Status:** Draft v0.1, for confirmation alongside the problem statement on Day 3.
 
 ## 1. What we heard (the success words)
 
