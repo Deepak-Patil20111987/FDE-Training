@@ -4,7 +4,7 @@
 >
 > **Scope for now:** the cost model covers **token cost only**. Vector store floors, the Flows, Agents and Knowledge Base service charges, Lambda, logging and people costs are left out, and are listed under [Open items](#9-open-items).
 >
-> **Contents:** §1–9 token cost model · §10 weights · §11 scored matrix · §12 sensitivity · **§13 recommendation**
+> **Contents:** §1–9 token cost model · **§9b calibrated to the synthetic data pack** · §10 weights · §11 scored matrix · §12 sensitivity · **§13 recommendation**
 >
 > **Rerun:** run these from `sdc/`. Inputs are at the top of each script, and the results print as the tables below.
 > - `uv run python docs/03-options/cost_model.py`
@@ -205,11 +205,92 @@ The model loops reason → act → observe. **Every orchestration call re-sends 
 |---|---|---|---|
 | Real prices for the approved region and the chosen models | Every $ figure here uses teaching prices | Platform and DevOps | Day 5 |
 | Prompt-caching support and the minimum prefix size in **Bedrock Agents** and **Flows prompt nodes** for the chosen models | C swings by $1,042/month | AI Builder | Day 5 |
-| Real token counts from one live call per step (seat holders, slide 36) and the agent trace on 10 breaks | Replaces (A) token sizes with (M) | AI Builder | Sprint 2 |
+| Real token counts from one live call per step (seat holders, slide 36) and the agent trace on 10 breaks | Replaces (A) token sizes with (M). Structured inputs are already measured from the data pack (§9b) | AI Builder | Sprint 2 |
 | Questions per break in A | A's biggest driver | Ops team lead | Sprint 2 pilot |
 | **Excluded, non-token costs:** vector store floor (deck placeholder $500/month), Knowledge Base, Flows and Agents service charges, Lambda, CloudWatch/Langfuse logging | Run cost is token cost plus these floors | Platform and DevOps | Day 5 (1.7 final) |
 | Eval runs: 40-case golden set × about 20 PR runs/month (batch-eligible) | Small but recurring | Trust and Eval | Sprint 4 |
 | USD → INR rate (₹85 assumed) | Affects comparison with the O2 cost-per-break criterion | Finance | Day 5 |
+
+## 9b. Cost model calibrated to the synthetic data pack
+
+The model in §2–7 uses assumed token sizes. The synthetic data pack ([`../../data/`](../../data/README.md): 5,000 trades, 150 SSIs, 300 break tickets) shows what each step would **actually see**. This section re-runs options B and C with measured inputs where the pack is realistic, and keeps the assumptions where it isn't. Prices are unchanged (Day 4 teaching numbers). **Rerun:** `uv run python docs/03-options/cost_model.py` (calibration prints after the base model).
+
+### What the pack measures (≈ 4 characters per token, Day 4 rule)
+
+| Input | Assumed in §2–5 | Measured from the pack | Used in calibration | Why |
+|---|---|---|---|---|
+| Break record the agent sees (id, trade, counterparty, source, description) | 500 | **50** (p90 59) | **Measured** | Schema-sized, so realistic |
+| Trade lookup result (`get_trade`) | 400 | **84** (p90 88) | **Measured** | Schema-sized |
+| SSI lookup result (`get_ssi`, account masked) | 400 | **76** (p90 78) | **Measured** | Schema-sized |
+| Breaks arriving with an email | 40% (A) | **40.0%** | Measured | Matches the assumption |
+| Email length when present | (inside the 500) | 36 (p90 72) | **Kept at a 300-token allowance (A)** | Synthetic emails are short templates. Real forwarded chains are much longer |
+| **Breaks needing an outbound draft** | **60%** (Day 4 deck) | **86.3%** | **Measured** | Every non-allocation break, plus about 40% of allocations, sends a message |
+| Allocation share (B routes it to a rule) | 20% | 20.0% | Measured | Matches |
+| Complex share (C's extra tool turns) | 20% | 20.0% | Measured | Matches |
+| Retrieved SOP text per query | 3,000 | 381 for the **whole** corpus | **Kept at 3,000 (A)** | The pack has 3 stub SOPs; the brief lists 40 documents |
+| Instructions and static prefixes | 1,000 / 2,000 / 3,000 | — | Kept (A) | Not in the data; measure from real prompts |
+
+**Option A is unchanged.** Its inputs are SOP text and analyst questions, and the pack measures neither.
+
+### Calibrated results (token cost only)
+
+| Per month | A: Knowledge Bases | B: Flows | C: Bedrock Agents |
+|---|---|---|---|
+| Base (§6) | $1,027 | $565 | $2,009 |
+| **Calibrated to the pack** | **$1,027** | **$614** (+$49) | **$1,760** (−$249) |
+| Calibrated, without caching | $1,027 | $725 | $2,857 |
+| **Per break, calibrated** | **$0.039 = ₹3.31** | **$0.023 = ₹1.98** | **$0.067 = ₹5.67** |
+| C as a multiple of B | | | 3.6× → **2.9×** |
+
+**What moved, and why:**
+- **B rises by $49.** The pack shows **86% of breaks need a draft, not 60%**, so the draft node runs on more breaks (+$64). The smaller break and trade records save $15.
+- **C falls by $249.** Tool results are **84 and 76 tokens, not 400**, and the break record is 50 tokens, not 500. C re-sends its growing notes on every call, so smaller inputs save more on each later turn. The resume step now runs on 86% of breaks (more than 60%), which takes back part of the saving.
+- **The ranking is unchanged** (B < A < C), so the **cost scores in §11 stand** (B 5, A 4, C 2). C's gap to B narrows, but C is still the most expensive under both caching scenarios.
+
+### Calibrated steps
+
+**Option B (Flows)**
+
+| Step | Model | Input/call | Output/call | Cached | Calls/break | $/month |
+|---|---|---|---|---|---|---|
+| Classify (1,000 instructions + 50 break + 120 email allowance) | small | 1,170 | 50 | 0 | 1.00 | 18.08 |
+| Extract fields (confirmation text not in the pack, kept as A) | small | 1,200 | 150 | 0 | 0.40 | 9.50 |
+| KB retrieve | embed | 50 | 0 | 0 | 0.80 | 0.02 |
+| Answer (2,000 static + 170 break + 84 trade + 76 SSI + 3,000 SOP) | large | 5,330 | 400 | 2,000 | 0.80 | 353.30 |
+| **Draft** (600 rubric + 170 break + 84 trade + 800 answer) | large | 1,654 | 350 | 0 | **0.86** | **232.75** |
+| **Total** | | | | | | **$613.65** |
+
+**Option C (Bedrock Agents):** the scratchpad grows by each measured tool result.
+
+| Step | Model | Input/call | Output/call | Cached | Calls/break | $/month |
+|---|---|---|---|---|---|---|
+| Orch 1: plan, call `get_trade` (3,000 static + 170 break) | large | 3,170 | 300 | 3,000 | 1.00 | 161.49 |
+| Orch 2: call `get_ssi` (+300 thought + **84 trade**) | large | 3,554 | 300 | 3,000 | 1.00 | 191.90 |
+| Orch 3: call the Knowledge Base (+300 thought + **76 SSI**) | large | 3,930 | 250 | 3,000 | 1.00 | 201.88 |
+| KB response generation | large | 3,500 | 300 | 0 | 1.00 | 396.00 |
+| KB query embedding | embed | 50 | 0 | 0 | 1.00 | 0.03 |
+| Orch 4: propose + draft | large | 4,480 | 750 | 3,000 | 1.00 | 443.44 |
+| Orch 5–6: extra tool turns (20% complex × 2) | large | 5,230 | 300 | 3,000 | 0.40 | 129.86 |
+| Orch 7: resume after approval (**86%**) | large | 5,330 | 150 | 3,000 | 0.86 | 235.83 |
+| **Total** | | | | | | **$1,760.43** |
+
+> **The KB response step is now C's largest single line** ($396, 22%). It carries 3,000 tokens of retrieved SOP text, which stays an assumption until the real SOPs are loaded. Measure it from the agent trace first.
+
+### What it costs to use the pack itself (calibrated prices)
+
+| Workload | A | B | C | Notes |
+|---|---|---|---|---|
+| **Backtest:** all 300 tickets in `breaks.csv`, once | $11.66 | $6.97 | $20.00 | One-off, per prompt/design version |
+| **Golden-set evals:** 40 cases × ~20 PR runs a month | $31.11 | $18.60 | $53.35 | Recurring run cost (Day 4: monitoring and evals) |
+| Same evals, as batch inference (50% discount) | $15.55 | $9.30 | $26.67 | Evals have nobody waiting, so they are batch-eligible (slide 34) |
+
+Running evals on the pack costs **under $60 a month for any option**, so cost is no reason to skip the CI eval gate (4.6).
+
+### Still to replace with real measurements
+
+- **Email length:** use real counterparty emails, or the 120-message email set in Appendix B, to replace the 300-token allowance.
+- **Retrieved SOP text:** load the 40 real SOPs, then measure the top-k chunk size.
+- **Static prefixes and reasoning tokens:** read them from one live call per step (seat holders, slide 36) and from the Bedrock Agents trace on 10 breaks.
 
 ---
 

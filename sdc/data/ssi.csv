@@ -1,0 +1,151 @@
+counterparty_id,name,custodian_name,custodian_bic,place_of_settlement,account,currency,last_updated,verified_by,status
+CP-001,Harbourline Capital (synthetic),(see BIC),CITIGB2LXXX,DTCYUS33,40011122233344,USD,2026-11-02,callback,active
+CP-002,Eastgate Asset Management (synthetic),(see BIC),BNYMUS33XXX,DTCYUS33,50022233344455,USD,2026-10-15,callback,active
+CP-003,Silverfield Investments (synthetic),(see BIC),CHASGB2LXXX,CRSTGB22,60033344455566,USD,2026-12-01,callback,active
+CP-004,Larkspur Advisors (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,15375496936922,USD,2026-03-28,ssi_platform,active
+CP-005,Bluestone Asset Management (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,49184004954439,USD,2025-07-08,ssi_platform,active
+CP-006,Bluestone Capital (synthetic),Granite Custodial NA,GRCNUS33XXX,MGTCBEBEXXX,16585094210326,EUR,2026-07-18,ssi_platform,active
+CP-007,Harbour Global Markets (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,64970471489782,USD,2026-10-30,callback,active
+CP-008,Thornbury Global Markets (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,93276361186344,USD,2026-12-03,callback,active
+CP-009,Meridian Capital (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,30392391521894,USD,2024-08-24,ssi_platform,active
+CP-010,Kestrel Global Markets (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,91547343960486,USD,2024-09-06,callback,active
+CP-011,Thornbury Investments (synthetic),Granite Custodial NA,GRCNUS33XXX,CRSTGB22,69682784446416,GBP,2026-06-09,callback,active
+CP-012,Stonebrook Partners (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,34007317379573,USD,2026-03-22,ssi_platform,active
+CP-013,Redfern Holdings (synthetic),Northgate Custody Bank,NGCBGB2LXXX,MGTCBEBEXXX,45463907371869,EUR,2026-05-27,callback,active
+CP-014,Harbour Advisors (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,52639176378415,USD,2026-08-24,ssi_platform,active
+CP-015,Calder Wealth (synthetic),Rhine Depositary AG,RHDPDEFFXXX,DTCYUS33,37820787303293,USD,2024-12-06,callback,active
+CP-016,Highgate Global Markets (synthetic),Albion Securities Services,ALSSGB2LXXX,MGTCBEBEXXX,55407603112291,EUR,2024-11-22,callback,active
+CP-017,Eastgate Global Markets (synthetic),Liberty Custody Corp,LBCCUS33XXX,MGTCBEBEXXX,32877849268058,EUR,2024-11-29,callback,active
+CP-018,Larkspur Asset Management (synthetic),Albion Securities Services,ALSSGB2LXXX,DTCYUS33,76063332222562,USD,2026-04-05,callback,active
+CP-019,Brightwater Investments (synthetic),Rhine Depositary AG,RHDPDEFFXXX,DTCYUS33,47036672752610,USD,2024-08-05,callback,active
+CP-020,Thornbury Asset Management (synthetic),Harbour Fund Services,HBFSIE2DXXX,MGTCBEBEXXX,29021593656142,EUR,2026-05-02,callback,active
+CP-021,Westmere Capital (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,25652928183326,USD,2026-09-20,callback,active
+CP-022,Copperleaf Asset Management (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,76865556469359,USD,2025-12-18,callback,pending_change
+CP-023,Oakridge Wealth (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,79999515634694,USD,2024-05-19,ssi_platform,active
+CP-024,Highgate Asset Management (synthetic),Liberty Custody Corp,LBCCUS33XXX,MGTCBEBEXXX,54366034853004,EUR,2026-07-08,callback,active
+CP-025,Silverfield Holdings (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,15017115988649,USD,2024-07-28,callback,active
+CP-026,Highgate Fund Management (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,58676555050283,USD,2025-07-03,ssi_platform,active
+CP-027,Eastgate Wealth (synthetic),Northgate Custody Bank,NGCBGB2LXXX,MGTCBEBEXXX,10593043373927,EUR,2026-10-19,callback,active
+CP-028,Westmere Fund Management (synthetic),Rhine Depositary AG,RHDPDEFFXXX,MGTCBEBEXXX,27892700938022,EUR,2024-10-25,callback,active
+CP-029,Brightwater Wealth (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,53704507045643,USD,2026-07-25,callback,active
+CP-030,Stonebrook Holdings (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,99396685555503,USD,2024-07-02,callback,active
+CP-031,Thornbury Securities (synthetic),Meridian Trust Services,MRTSUS33XXX,DTCYUS33,39331071844789,USD,2025-09-10,callback,active
+CP-032,Stonebrook Advisors (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,10941897147101,USD,2024-11-03,ssi_platform,active
+CP-033,Larkspur Securities (synthetic),Meridian Trust Services,MRTSUS33XXX,CRSTGB22,21065628746952,GBP,2026-12-04,ssi_platform,active
+CP-034,Ashford Investments (synthetic),Danube Wertpapier AG,DNWPATWWXXX,MGTCBEBEXXX,84180347828575,EUR,2025-02-16,callback,active
+CP-035,Meridian Advisors (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,23509352805630,USD,2026-06-17,ssi_platform,active
+CP-036,Calder Capital (synthetic),Meridian Trust Services,MRTSUS33XXX,DTCYUS33,67444243826868,USD,2026-07-19,callback,active
+CP-037,Harbour Asset Management (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,71671849651339,USD,2025-09-05,ssi_platform,active
+CP-038,Thornbury Partners (synthetic),Seine Titres SA,SNTIFRPPXXX,CRSTGB22,60462556330912,GBP,2025-11-17,callback,active
+CP-039,Thornbury Wealth (synthetic),Danube Wertpapier AG,DNWPATWWXXX,MGTCBEBEXXX,65441114859489,EUR,2026-08-09,callback,active
+CP-040,Copperleaf Securities (synthetic),Granite Custodial NA,GRCNUS33XXX,MGTCBEBEXXX,18011013454494,EUR,2025-02-07,ssi_platform,active
+CP-041,Brightwater Holdings (synthetic),Tagus Custodia SA,TGCSPTPLXXX,CRSTGB22,79691215498877,GBP,2025-11-13,ssi_platform,active
+CP-042,Brightwater Securities (synthetic),Tagus Custodia SA,TGCSPTPLXXX,CRSTGB22,12691874108565,GBP,2025-02-23,callback,active
+CP-043,Eastgate Advisors (synthetic),Harbour Fund Services,HBFSIE2DXXX,MGTCBEBEXXX,98755006929819,EUR,2025-01-29,callback,active
+CP-044,Eastgate Capital (synthetic),Seine Titres SA,SNTIFRPPXXX,MGTCBEBEXXX,18346591353064,EUR,2026-01-08,callback,active
+CP-045,Brightwater Global Markets (synthetic),Meridian Trust Services,MRTSUS33XXX,DTCYUS33,96259014936546,USD,2026-04-08,ssi_platform,active
+CP-046,Ironbridge Partners (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,93716057602065,USD,2026-12-15,ssi_platform,active
+CP-047,Oakridge Holdings (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,84291112014441,USD,2026-09-19,callback,active
+CP-048,Stonebrook Asset Management (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,32207227746163,USD,2026-03-13,callback,active
+CP-049,Kestrel Securities (synthetic),Albion Securities Services,ALSSGB2LXXX,MGTCBEBEXXX,98098988454214,EUR,2024-06-17,ssi_platform,active
+CP-050,Ironbridge Holdings (synthetic),Albion Securities Services,ALSSGB2LXXX,CRSTGB22,23526439978477,GBP,2025-07-01,callback,active
+CP-051,Copperleaf Capital (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,80590598813563,USD,2026-04-26,callback,active
+CP-052,Westmere Wealth (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,10151507741623,USD,2024-12-17,ssi_platform,active
+CP-053,Bluestone Global Markets (synthetic),Meridian Trust Services,MRTSUS33XXX,DTCYUS33,14907712002346,USD,2026-08-17,email_only,active
+CP-054,Redfern Capital (synthetic),Albion Securities Services,ALSSGB2LXXX,DTCYUS33,90776624268384,USD,2026-06-26,ssi_platform,active
+CP-055,Calder Global Markets (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,18651067275610,USD,2025-10-10,callback,active
+CP-056,Highgate Wealth (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,52498263216535,USD,2025-11-12,callback,active
+CP-057,Redfern Partners (synthetic),Rhine Depositary AG,RHDPDEFFXXX,CRSTGB22,98849604784772,GBP,2026-09-19,callback,active
+CP-058,Oakridge Global Markets (synthetic),Tagus Custodia SA,TGCSPTPLXXX,DTCYUS33,15385838310166,USD,2025-04-28,ssi_platform,active
+CP-059,Ironbridge Wealth (synthetic),Tagus Custodia SA,TGCSPTPLXXX,DTCYUS33,61531672413282,USD,2025-03-15,ssi_platform,active
+CP-060,Westmere Securities (synthetic),Liberty Custody Corp,LBCCUS33XXX,MGTCBEBEXXX,88608664673051,EUR,2026-08-14,email_only,active
+CP-061,Fairhaven Securities (synthetic),Rhine Depositary AG,RHDPDEFFXXX,DTCYUS33,53247912139140,USD,2025-12-22,ssi_platform,active
+CP-062,Northwind Asset Management (synthetic),Albion Securities Services,ALSSGB2LXXX,DTCYUS33,21834817567979,USD,2024-12-27,callback,active
+CP-063,Calder Securities (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,15014721795777,USD,2026-06-24,callback,active
+CP-064,Stonebrook Capital (synthetic),Liberty Custody Corp,LBCCUS33XXX,MGTCBEBEXXX,50778354287374,EUR,2025-11-17,callback,active
+CP-065,Fairhaven Wealth (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,29848775186578,USD,2024-08-14,ssi_platform,active
+CP-066,Meridian Global Markets (synthetic),Albion Securities Services,ALSSGB2LXXX,DTCYUS33,86509726625059,USD,2024-07-09,ssi_platform,active
+CP-067,Copperleaf Holdings (synthetic),Northgate Custody Bank,NGCBGB2LXXX,MGTCBEBEXXX,21090631829378,EUR,2025-11-30,ssi_platform,active
+CP-068,Larkspur Investments (synthetic),Liberty Custody Corp,LBCCUS33XXX,MGTCBEBEXXX,13206386005856,EUR,2026-04-01,callback,active
+CP-069,Stonebrook Wealth (synthetic),Seine Titres SA,SNTIFRPPXXX,CRSTGB22,79481985172490,GBP,2025-04-26,callback,active
+CP-070,Oakridge Partners (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,38465430518118,USD,2024-12-08,callback,active
+CP-071,Fairhaven Holdings (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,80120683849599,USD,2025-03-15,callback,active
+CP-072,Westmere Investments (synthetic),Rhine Depositary AG,RHDPDEFFXXX,MGTCBEBEXXX,77577952238448,EUR,2024-08-12,ssi_platform,active
+CP-073,Kestrel Fund Management (synthetic),Rhine Depositary AG,RHDPDEFFXXX,CRSTGB22,31617753155070,GBP,2026-10-20,callback,active
+CP-074,Calder Partners (synthetic),Granite Custodial NA,GRCNUS33XXX,MGTCBEBEXXX,20223394291329,EUR,2024-11-07,callback,active
+CP-075,Bluestone Wealth (synthetic),Tagus Custodia SA,TGCSPTPLXXX,DTCYUS33,57885468569628,USD,2025-12-11,email_only,active
+CP-076,Bluestone Investments (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,34365623801157,USD,2024-10-25,callback,active
+CP-077,Highgate Partners (synthetic),Northgate Custody Bank,NGCBGB2LXXX,CRSTGB22,43068654411318,GBP,2024-05-04,ssi_platform,active
+CP-078,Ashford Capital (synthetic),Meridian Trust Services,MRTSUS33XXX,MGTCBEBEXXX,67825730595585,EUR,2026-12-19,callback,active
+CP-079,Larkspur Global Markets (synthetic),Granite Custodial NA,GRCNUS33XXX,MGTCBEBEXXX,50942905425566,EUR,2026-08-23,callback,active
+CP-080,Eastgate Securities (synthetic),Harbour Fund Services,HBFSIE2DXXX,CRSTGB22,73522324015726,GBP,2025-10-08,callback,active
+CP-081,Harbour Holdings (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,94457100100428,USD,2026-08-12,callback,active
+CP-082,Northwind Advisors (synthetic),Seine Titres SA,SNTIFRPPXXX,MGTCBEBEXXX,64226163428558,EUR,2024-10-17,ssi_platform,active
+CP-083,Ironbridge Capital (synthetic),Tagus Custodia SA,TGCSPTPLXXX,MGTCBEBEXXX,99264535155966,EUR,2024-08-22,ssi_platform,active
+CP-084,Silverfield Partners (synthetic),Northgate Custody Bank,NGCBGB2LXXX,MGTCBEBEXXX,78273743594338,EUR,2024-06-18,callback,active
+CP-085,Stonebrook Securities (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,80062173596699,USD,2024-07-24,email_only,active
+CP-086,Redfern Fund Management (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,37396022529612,USD,2025-09-12,callback,active
+CP-087,Ashford Wealth (synthetic),Albion Securities Services,ALSSGB2LXXX,DTCYUS33,36711434878586,USD,2025-05-29,ssi_platform,active
+CP-088,Kestrel Partners (synthetic),Tagus Custodia SA,TGCSPTPLXXX,MGTCBEBEXXX,31722571405575,EUR,2025-07-12,callback,active
+CP-089,Ironbridge Asset Management (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,46495788506786,USD,2025-07-17,callback,active
+CP-090,Fairhaven Partners (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,32870372179800,USD,2026-06-20,callback,active
+CP-091,Harbour Fund Management (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,22254806933018,USD,2025-04-05,callback,active
+CP-092,Calder Investments (synthetic),Granite Custodial NA,GRCNUS33XXX,CRSTGB22,93119024273292,GBP,2025-11-06,callback,pending_change
+CP-093,Calder Asset Management (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,83587369992848,USD,2026-10-20,callback,active
+CP-094,Silverfield Fund Management (synthetic),Rhine Depositary AG,RHDPDEFFXXX,DTCYUS33,27601347728238,USD,2025-01-17,callback,active
+CP-095,Northwind Capital (synthetic),Liberty Custody Corp,LBCCUS33XXX,MGTCBEBEXXX,60392723647792,EUR,2026-01-17,callback,active
+CP-096,Westmere Partners (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,12754734157502,USD,2026-11-24,ssi_platform,active
+CP-097,Westmere Advisors (synthetic),Albion Securities Services,ALSSGB2LXXX,DTCYUS33,61767981988123,USD,2026-10-07,ssi_platform,active
+CP-098,Larkspur Wealth (synthetic),Albion Securities Services,ALSSGB2LXXX,CRSTGB22,85578777236278,GBP,2026-08-20,ssi_platform,active
+CP-099,Larkspur Partners (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,80255497062394,USD,2024-06-16,callback,active
+CP-100,Stonebrook Global Markets (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,89146312058297,USD,2025-01-25,ssi_platform,active
+CP-101,Harbour Securities (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,54178893100902,USD,2026-04-07,callback,active
+CP-102,Highgate Investments (synthetic),Rhine Depositary AG,RHDPDEFFXXX,CRSTGB22,51676909032661,GBP,2026-01-01,callback,active
+CP-103,Thornbury Capital (synthetic),Tagus Custodia SA,TGCSPTPLXXX,DTCYUS33,73228200635234,USD,2025-12-19,callback,active
+CP-104,Fairhaven Fund Management (synthetic),Meridian Trust Services,MRTSUS33XXX,MGTCBEBEXXX,87550982991329,EUR,2026-11-24,callback,active
+CP-105,Northwind Global Markets (synthetic),Meridian Trust Services,MRTSUS33XXX,DTCYUS33,73170942728250,USD,2026-10-28,callback,active
+CP-106,Eastgate Fund Management (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,23330946562051,USD,2024-07-29,callback,active
+CP-107,Highgate Capital (synthetic),Rhine Depositary AG,RHDPDEFFXXX,CRSTGB22,37299905699948,GBP,2026-03-02,ssi_platform,pending_change
+CP-108,Harbour Investments (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,98308994391516,USD,2025-03-06,callback,active
+CP-109,Bluestone Holdings (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,51101194278250,USD,2024-09-19,ssi_platform,active
+CP-110,Meridian Asset Management (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,42901102664206,USD,2025-07-06,ssi_platform,active
+CP-111,Oakridge Capital (synthetic),Danube Wertpapier AG,DNWPATWWXXX,DTCYUS33,58108432270279,USD,2024-06-09,callback,active
+CP-112,Westmere Holdings (synthetic),Northgate Custody Bank,NGCBGB2LXXX,CRSTGB22,93996618428016,GBP,2026-03-01,email_only,active
+CP-113,Brightwater Partners (synthetic),Meridian Trust Services,MRTSUS33XXX,DTCYUS33,10877504964444,USD,2025-01-30,ssi_platform,active
+CP-114,Copperleaf Advisors (synthetic),Rhine Depositary AG,RHDPDEFFXXX,CRSTGB22,75897885278204,GBP,2026-11-04,email_only,active
+CP-115,Silverfield Wealth (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,14488325126447,USD,2024-06-22,callback,active
+CP-116,Northwind Investments (synthetic),Tagus Custodia SA,TGCSPTPLXXX,CRSTGB22,72614717067813,GBP,2025-01-18,callback,active
+CP-117,Ironbridge Fund Management (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,79697163900140,USD,2024-09-20,ssi_platform,active
+CP-118,Eastgate Partners (synthetic),Northgate Custody Bank,NGCBGB2LXXX,MGTCBEBEXXX,99042546500361,EUR,2024-07-04,callback,pending_change
+CP-119,Copperleaf Fund Management (synthetic),Granite Custodial NA,GRCNUS33XXX,MGTCBEBEXXX,97524808037854,EUR,2025-12-13,ssi_platform,active
+CP-120,Ashford Fund Management (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,24171604562963,USD,2026-10-13,callback,active
+CP-121,Oakridge Advisors (synthetic),Harbour Fund Services,HBFSIE2DXXX,MGTCBEBEXXX,18498380840464,EUR,2026-10-09,ssi_platform,active
+CP-122,Meridian Partners (synthetic),Seine Titres SA,SNTIFRPPXXX,CRSTGB22,34113532339313,GBP,2026-04-30,callback,active
+CP-123,Harbour Wealth (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,46280820302166,USD,2026-02-08,ssi_platform,active
+CP-124,Ironbridge Securities (synthetic),Albion Securities Services,ALSSGB2LXXX,DTCYUS33,86889651586908,USD,2024-05-18,ssi_platform,active
+CP-125,Larkspur Capital (synthetic),Albion Securities Services,ALSSGB2LXXX,MGTCBEBEXXX,68711569052499,EUR,2026-08-04,callback,pending_change
+CP-126,Ashford Asset Management (synthetic),Danube Wertpapier AG,DNWPATWWXXX,CRSTGB22,35666896730420,GBP,2024-10-08,ssi_platform,active
+CP-127,Highgate Advisors (synthetic),Granite Custodial NA,GRCNUS33XXX,CRSTGB22,43632187764683,GBP,2026-02-18,callback,active
+CP-128,Silverfield Securities (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,41042229560034,USD,2026-08-03,callback,active
+CP-129,Redfern Securities (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,78560164335341,USD,2025-08-30,callback,active
+CP-130,Silverfield Capital (synthetic),Rhine Depositary AG,RHDPDEFFXXX,DTCYUS33,59662083673792,USD,2026-08-28,ssi_platform,active
+CP-131,Redfern Global Markets (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,79797404366894,USD,2026-10-07,callback,active
+CP-132,Harbour Capital (synthetic),Tagus Custodia SA,TGCSPTPLXXX,MGTCBEBEXXX,91684929769932,EUR,2026-05-28,ssi_platform,active
+CP-133,Silverfield Advisors (synthetic),Harbour Fund Services,HBFSIE2DXXX,CRSTGB22,99890745162938,GBP,2024-12-05,callback,active
+CP-134,Meridian Wealth (synthetic),Meridian Trust Services,MRTSUS33XXX,CRSTGB22,29270311201987,GBP,2026-04-10,callback,active
+CP-135,Meridian Investments (synthetic),Harbour Fund Services,HBFSIE2DXXX,DTCYUS33,14972393388758,USD,2024-05-23,ssi_platform,active
+CP-136,Northwind Fund Management (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,59900886524415,USD,2025-10-12,callback,active
+CP-137,Copperleaf Global Markets (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,71418264646071,USD,2026-07-18,ssi_platform,active
+CP-138,Meridian Securities (synthetic),Meridian Trust Services,MRTSUS33XXX,DTCYUS33,77269821369244,USD,2024-08-17,callback,active
+CP-139,Northwind Securities (synthetic),Rhine Depositary AG,RHDPDEFFXXX,DTCYUS33,84352907264780,USD,2024-12-02,ssi_platform,active
+CP-140,Ironbridge Advisors (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,77902366986723,USD,2026-12-10,callback,active
+CP-141,Eastgate Holdings (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,79861869047217,USD,2025-05-09,ssi_platform,active
+CP-142,Highgate Securities (synthetic),Northgate Custody Bank,NGCBGB2LXXX,DTCYUS33,32411029908339,USD,2024-11-20,ssi_platform,active
+CP-143,Brightwater Fund Management (synthetic),Meridian Trust Services,MRTSUS33XXX,DTCYUS33,73472552330928,USD,2025-06-25,ssi_platform,active
+CP-144,Highgate Holdings (synthetic),Northgate Custody Bank,NGCBGB2LXXX,MGTCBEBEXXX,57352836512058,EUR,2025-01-08,callback,active
+CP-145,Oakridge Asset Management (synthetic),Seine Titres SA,SNTIFRPPXXX,DTCYUS33,53835564848893,USD,2025-09-12,ssi_platform,active
+CP-146,Copperleaf Partners (synthetic),Albion Securities Services,ALSSGB2LXXX,CRSTGB22,13163609429825,GBP,2025-11-08,callback,active
+CP-147,Bluestone Fund Management (synthetic),Liberty Custody Corp,LBCCUS33XXX,DTCYUS33,26400183893882,USD,2024-12-31,callback,active
+CP-148,Northwind Wealth (synthetic),Granite Custodial NA,GRCNUS33XXX,DTCYUS33,91691802207705,USD,2025-04-08,email_only,active
+CP-149,Larkspur Fund Management (synthetic),Danube Wertpapier AG,DNWPATWWXXX,MGTCBEBEXXX,58074622404133,EUR,2025-05-30,callback,active
+CP-150,Kestrel Asset Management (synthetic),Tagus Custodia SA,TGCSPTPLXXX,DTCYUS33,51577750483268,USD,2026-11-21,callback,active
