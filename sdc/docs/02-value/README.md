@@ -1,8 +1,8 @@
-# 02-value: Problem statement (increment 1.5) and success criteria (1.4)
+# 02-value: Problem statement (1.5), process maps, ROI v1 and value narrative (1.6), success criteria (1.4)
 
 > **SYNTHETIC.** Northbridge Securities is fictional. Every figure comes from the role-played discovery interviews in [`../01-discovery/interviews/`](../01-discovery/interviews/README.md) or is an explicit team assumption.
 >
-> **Scope for now:** the problem statement and the success criteria. The process maps, ROI model and value narrative (1.6) will be added here later. The token cost model (1.7) is in [`../03-options/`](../03-options/README.md).
+> **Contents:** Part 1 problem statement · Part 2 process maps · Part 3 success criteria · Part 4 ROI model v1 (`roi_model.py`) · Part 5 value narrative. The token cost model (1.7) is in [`../03-options/`](../03-options/README.md).
 
 **Baseline markers:** **(S)** said in an interview · **(M)** measured from data · **(A)** assumed by the team. Every (S) and (A) baseline must become (M) before the Sprint 4 eval report. Run the ticket baseline check from the Day 2 deck on the 300 historical tickets.
 
@@ -11,7 +11,7 @@
 # Part 1: Problem statement (increment 1.5)
 
 **Template:** Day 3 deck, "The problem statement template".
-**Sources:** the Day 2 interview notes and the criteria sheet in Part 2 below.
+**Sources:** the Day 2 interview notes and the criteria sheet in Part 3 below.
 **Status:** **Draft v0.2, not yet confirmed.** It will be read to the client role-players in Day 3 Lab 2.
 
 | | |
@@ -25,7 +25,7 @@
 | **SCOPE OUT** | <ul><li>**Full automation:** nothing is sent or written without a named approver.</li><li>**The other four break types:** price/quantity mismatch, unmatched confirmation, corporate-action impact and insufficient securities, to be considered after the pilot.</li><li>Sending messages to counterparties directly.</li><li>Changing standing-instruction records, which the reference data team owns.</li><li>Accepting any instruction change from email alone.</li><li>A new interface to Settlement Core.</li><li>The night shift.</li><li>Headcount decisions.</li><li>Real client data during the pilot build (synthetic data only).</li></ul> |
 | **ASSUMING** *(beliefs not yet checked, each with a plan)* | <ol><li>The true hands-on time per break is 12–15 minutes, not 22 (S): **check with the ticket baseline**, effort vs elapsed.</li><li>SSI and allocation are about 55% of breaks (S), against 48% in the deck: **check the shares in the 300 tickets**.</li><li>Analysts will trust a proposal that shows its sources (A): **test in the Sprint 2 demo with the ops lead**.</li><li>Reviewing a proposal takes about 9 minutes, against 22 (A): **time a sample of 50 breaks**.</li><li>Loaded analyst cost is ₹12/min (S, sponsor quoting Finance) or ₹20/min (A, deck): **confirm with Finance**.</li><li>InfoSec will allow emails linked to a break (not the whole mailbox) to be read (A): **ask Arjun, InfoSec**.</li><li>Allocation breaks can be resolved by fixed rules (S, ops lead): **check the allocation logic against tickets**.</li></ol> |
 | **WITHIN** *(constraints: design around them)* | <ul><li>**Four-eyes on every outbound counterparty message (S, compliance policy).**</li><li>**Nothing is written to Settlement Core without a named approver (S).** The core has no API: it takes a flat file at 18:00 IST and returns a response at about 20:00 (S).</li><li>**Standing-instruction data is confidential (S).** Data stays in the approved AWS region (S), and account numbers never appear in logs or traces.</li><li>**Standing-instruction changes need a call-back or verified update (SOP-01).** Counterparty email content is untrusted input.</li><li>**Full audit trail per break, kept 7 years (S):** inputs, sources with procedure version, draft, edits, approver and timestamp.</li><li>Live on the desk **within one quarter (S, sponsor)**. The budget cap will be set after the cost model (S).</li></ul> |
-| **MEASURED** *(from Part 2)* | <ul><li>**P1 net minutes per break:** 22 (S) → target ≤ 11, floor ≤ 16, from a timed weekly sample of 50 in-scope breaks.</li><li>**O1 breaks open after T+2:** 6% (S) → target ≤ 3%, from the weekly ageing report, pilot desk vs non-pilot desk.</li><li>**Q1 triage accuracy:** new → floor ≥ 85%, target ≥ 92%, on the 40-case golden set, broken down by break type.</li><li>**G1/G2 unapproved messages and unapproved writes: 0, always.** Audit log, checked on every run. One breach stops the release.</li></ul> |
+| **MEASURED** *(from Part 3)* | <ul><li>**P1 net minutes per break:** 22 (S) → target ≤ 11, floor ≤ 16, from a timed weekly sample of 50 in-scope breaks.</li><li>**O1 breaks open after T+2:** 6% (S) → target ≤ 3%, from the weekly ageing report, pilot desk vs non-pilot desk.</li><li>**Q1 triage accuracy:** new → floor ≥ 85%, target ≥ 92%, on the 40-case golden set, broken down by break type.</li><li>**G1/G2 unapproved messages and unapproved writes: 0, always.** Audit log, checked on every run. One breach stops the release.</li></ul> |
 | **CONFIRMED** | **Pending.** To be read to the Head of Settlement Ops (sponsor), the ops team lead and the compliance officer in Day 3 Lab 2. Record the outcome below. |
 
 ### Quality checks (Day 3 Lab 1 step 6: weak vs strong)
@@ -56,7 +56,157 @@
 
 ---
 
-# Part 2: Success criteria (increment 1.4)
+# Part 2: Process maps (increment 1.6)
+
+The Day 3 method has three parts:
+- **As-is:** how the work really happens today, in the analysts' own words. It shows where time and errors pile up.
+- **To-be:** the same work after the change, with a person still in the right places. Drawn for the option we lean towards, **option B** (a deterministic workflow, recommended in [`../03-options/`](../03-options/README.md) §13).
+- **The gap:** the difference is the value story and the list of what must be built. It feeds the ROI model, which comes later.
+
+**Scope:** the maps cover the pilot slice from the problem statement: **SSI-mismatch and allocation breaks, on the day shift**.
+**Sources:** **(S)** said in the Day 2 interviews · **(M)** measured · **(A)** team assumption. Interview references: *Head* = Head of Settlement Ops, *Lead* = ops team lead, *Comp* = compliance officer.
+
+## 2.1 As-is map: handling a break today (five steps, three swimlanes)
+
+```mermaid
+flowchart LR
+  subgraph L1["Analyst"]
+    direction LR
+    A1["01 Break flagged<br/>records disagree<br/>~1,200/day (S)"]
+    A2["02 Read the SOP<br/>40+ pages, some contradictory<br/>1–3 min (S)"]
+    A3["03 Check records<br/>trade capture → SSI DB → shared mailbox<br/>~9 min (S)"]
+    A4["04 Draft email to counterparty<br/>personal Outlook template<br/>~4 min (S)"]
+    A6["05a Resolve<br/>update ticket; batch line before 18:00 IST"]
+  end
+  subgraph L2["Senior analyst / compliance (checker)"]
+    direction LR
+    B1["Four-eyes check of outbound message<br/>2–3 min (S)<br/>~1 in 10 drafts corrected (S)"]
+    B2["05b Escalate<br/>~35% of breaks (S)<br/>~15% of those reach compliance (S)"]
+  end
+  subgraph L3["Counterparty & Settlement Core (external)"]
+    direction LR
+    C1["Counterparty replies<br/>WAIT: hours to days (S)<br/>chasing ≈ 30% of analyst time (S)"]
+    C2["Settlement Core<br/>flat file in 18:00 IST, response ~20:00 (S)"]
+  end
+  A1 --> A2 --> A3 --> A4 --> B1
+  B1 -- "approved" --> C1
+  B1 -. "corrected (≈10%)" .-> A4
+  C1 --> A6 --> C2
+  A3 -. "unclear / SSI change request / high value" .-> B2
+  B2 --> A4
+  C1 -. "no reply: chase again" .-> A4
+
+  classDef pain fill:#fde8e8,stroke:#b42318,color:#1b1f24;
+  class A3,C1,B2 pain;
+```
+
+Red boxes mark where time, waiting and handoffs pile up.
+
+### Marked steps (with a source for every mark)
+
+| # | Step (analysts' words) | Who | Systems | Hands-on time | Waits | Handoffs | Pain / errors | Source |
+|---|---|---|---|---|---|---|---|---|
+| 01 | **Break flagged**: "records disagree" | Analyst | Ops dashboard queue | ~0.5 min (A) | Queue wait before pick-up: unknown | — | The sponsor heard about a fail "from the client before … my team" | ~1,200/day (S, Head; ops dashboard) |
+| 02 | **Read the SOP** | Analyst (juniors) | Ops wiki (40+ SOPs) | 1–3 min (S) | — | — | "Juniors read it. Seniors don't, they just know." SOP-01 contradicts the custodian runbook on call-back | Lead; Day 3 deck "Mark the map" |
+| 03 | **Check records**, in three places | Analyst | Trade capture (~2 min) → SSI database (~2 min) → **shared mailbox (~5 min)** | **~9 min (S)** | — | Bad SSI record → **reference data team, 1–2 days (S)** | "Subject lines are useless." SSI change emails sit unseen (root of the sponsor's last fail). 4–6 bad SSI records a week (S) | Lead walk-through, steps 2–4; Head |
+| 04 | **Email the counterparty**: draft, check, send | Analyst → checker | Outlook, personal templates | ~4 min draft (S) + 2–3 min checker (S) | **Counterparty reply: hours to days (S)** | **Analyst → checker** (four-eyes, 100% of messages) | ~10% of drafts corrected: tone, missing trade ref, wrong value date (S). Pasted "new account" instructions in forwarded chains: the near-miss 8 months ago (S) | Lead; Comp |
+| 05a | **Resolve** | Analyst | Ticket; Settlement Core batch file | ~1–2 min (A) | **Batch cut-off 18:00 IST; response ~20:00 (S)** | Analyst → Settlement Core (file) | A break missing the cut-off rolls a day. ~6% still open after T+2 (S) | Lead; Head; ageing report |
+| 05b | **Escalate** | Analyst → senior / compliance | Ticket tags | Senior time: unknown | Queue for senior | **~35% of breaks (S)**; ~15% of those reach compliance (S) | "Too many of those are things a junior should close" (Head) | Head; Comp; ticket tags |
+
+**Totals for one routine SSI-mismatch break (the Lead's walk-through):**
+- **Hands-on: about 17 min.** The core steps (SOP 1–3 + records 9 + draft 4) are **about 15 min (S, the Lead's effort figure)**. Pick-up and resolve add **about 2 min (A)**. The checker's 2–3 min (S) comes on top.
+- **Elapsed: about 3 hours (S)** for that break, because of the counterparty wait.
+
+> **Contradiction to resolve:** the ticket baseline says **22 min (S)**, which the Lead calls elapsed time. But her own example took about 3 hours elapsed and about 15 min hands-on. So the 22 minutes is neither pure effort nor full elapsed time. It may be ticket "active" time. **Check the field definition** before the baseline is marked (M). This matters for P1 and the ROI.
+
+### Variant: missing or wrong allocation (20% of breaks)
+
+Flagged → read the allocation instructions → compare each sub-account against the block quantity → ask the investment manager for the missing split → wait → re-allocate, then resolve.
+- The Lead calls it **"a rules problem, not an AI problem" (S)**. The comparison is deterministic; only the request to the investment manager is free text.
+- Times are not yet measured (A): **take them from tickets.**
+
+## 2.2 To-be map: option B, a deterministic workflow with analyst approval
+
+The Day 3 rule for option B: *"Fixed steps; language model classifies and drafts. Stays human: approval, exceptions."*
+
+```mermaid
+flowchart LR
+  subgraph L1["Analyst"]
+    direction LR
+    T4["04 Review evidence + proposal + draft<br/>sources shown (SOP §, trade, SSI)<br/>~6 min (A)"]
+    T5{"Approve / Edit / Reject<br/>named analyst"}
+    T6["05b Handle exception<br/>low confidence, SSI change request,<br/>other break types"]
+  end
+  subgraph L0["Workflow (fixed steps, no person)"]
+    direction LR
+    W1["01 Break flagged<br/>classify type (+ confidence)"]
+    W2{"Allocation?"}
+    W2R["Rule: compare split vs block<br/>propose correction"]
+    W3["02–03 Gather evidence<br/>trade + SSI (read-only)<br/>linked emails + SOP section"]
+    W4["Propose resolution<br/>+ draft message"]
+    W7["Log decision, sources, edits,<br/>approver (audit trail, 7 yrs)"]
+  end
+  subgraph L2["Checker & external"]
+    direction LR
+    B1["Four-eyes checker<br/>2–3 min (S) — unchanged"]
+    C1["Counterparty reply<br/>WAIT unchanged"]
+    C2["Settlement Core batch file<br/>approved lines only, 18:00 IST"]
+  end
+  W1 --> W2
+  W2 -- "yes" --> W2R --> W4
+  W2 -- "no" --> W3 --> W4 --> T4 --> T5
+  W1 -. "low confidence / out of scope" .-> T6
+  T5 -- "approve / edit" --> B1 --> C1
+  T5 -- "approved batch line" --> C2
+  T5 -- "reject" --> T6
+  T5 --> W7
+  T6 --> W7
+
+  classDef human fill:#fff4d6,stroke:#b7791f,color:#1b1f24;
+  class T5,B1,T6 human;
+```
+
+Amber boxes mark where **a person stays in the loop**: approval of every outbound message and every write, plus exceptions. This is the answer to Day 3 Quiz 3.
+
+### What changes, and what does not
+
+| # | As-is step | To-be (option B) | Who | Analyst hands-on, as-is → to-be | Source |
+|---|---|---|---|---|---|
+| 01 | Break flagged; analyst picks it up | Workflow classifies the type, with a confidence score; allocation goes to the rule | Workflow | 0.5 → 0 min | (A) |
+| 02 | Analyst reads the SOP | The right SOP section is retrieved and **cited** in the proposal | Workflow | 1–3 → 0 min | Lead: "shows where it got the answer" |
+| 03 | Checks trade capture, the SSI database and the mailbox | Trade and SSI read-only lookups, plus **only the emails linked to the break**, gathered together | Workflow | **9 → 0 min** | Lead walk-through. InfoSec scope is assumption 6 |
+| 04 | Drafts email from a personal template | **Reviews the evidence, proposal and draft; approves, edits or rejects** | **Analyst** | 4 → **~6 min review (A)** | Criteria §3 uses 9 min for review and approval in total |
+| — | Four-eyes checker | **Unchanged:** a checker still approves every outbound message | **Checker** | 2–3 → 2–3 min (S) | Comp; guardrail G8 ≤ 3 min |
+| — | Counterparty reply wait | **Unchanged.** A faster, correct first message may shorten it, but that's not assumed | External | — | (A) |
+| 05a | Resolve; batch line before 18:00 | Approved lines go to the batch file. **No line without a named approver** | Analyst → Settlement Core | 1.5 → ~1 min (A) | Comp; G2 |
+| 05b | Escalate (~35%) | **Exceptions only:** low confidence, SSI change requests (always call-back, SOP-01), out-of-scope types | **Analyst / senior** | — | Target P3 ≤ 25% avoidable escalations |
+| — | No consistent record | **Audit trail per break:** inputs, sources with SOP version, draft, edits, approver, timestamp | Workflow | — | Comp; G7 = 100% |
+
+**Analyst hands-on per routine in-scope break:** **about 17 min → about 9 min (A)**, a saving of **about 8 min**. The 9 min is 0 + 0 + 0 + about 6 review + about 1 resolve, plus about 2 for edits and exceptions on average.
+- The checker's time is unchanged.
+- Elapsed time still depends on the counterparty.
+
+## 2.3 The gap: value and what must be built
+
+| Gap (as-is → to-be) | Value it creates | Benefit type (Day 3) | Must be built | Measured by |
+|---|---|---|---|---|
+| Record checks across 3 systems and the mailbox (9 min) → gathered automatically | About 9 min of hands-on time per in-scope break | Capacity released | Read-only trade and SSI lookups; a way to link emails to a break; access agreed with InfoSec | P1, P4 |
+| SOP reading, plus contradictory SOPs → cited section | Consistency; juniors ramp faster | Capacity released / loss avoided | SOP knowledge base with citations; **fix SOP-01 vs the custodian runbook** (content owner) | Q3 |
+| Free-form drafts (≈10% corrected) → drafts reviewed against a rubric | Fewer corrections and less checker rework | Capacity released | Drafting step with a tone/fields rubric; approve/edit/reject screen | Q4 |
+| Allocation comparison by hand → rule proposes the correction | Fast, deterministic fixes for 20% of breaks | Capacity released | Allocation rule (no language model) | P1 (allocation segment) |
+| Unverified SSI changes in email → always flagged as exceptions | Fewer SSI near-misses (2–3 a quarter) | **Loss avoided** | Detection of SSI-change requests; hard block on acting on email alone | G4, O3 |
+| Escalations that "a junior should close" → exceptions only | Fewer escalations; senior time freed | Capacity released | Confidence threshold and routing rules | P3 |
+| No end-to-end record → full audit trail | Compliance can sign off | Enabler (no direct ₹) | Decision/audit log, kept 7 years | G7 |
+| Fails from breaks open after T+2 | Fewer penalties and funding costs | **Loss avoided** (₹ unknown: Finance) | All of the above; earlier first contact | O1 |
+
+**Feeds the ROI model (to be added later in 1.6):**
+- Hands-on saving: **about 8 min per assisted in-scope break (A)**, from 17 → 9 min on this map. That is close to the coverage-weighted 7.8 min in Part 3 §3, but it rests on a different baseline: mapped effort vs the 22-min ticket figure.
+- **Which baseline is right is the biggest open question for the ROI** (see the contradiction above).
+- Loss avoided (fails, near-misses) can't be valued in ₹ until Finance supplies penalty and funding costs.
+
+---
+
+# Part 3: Success criteria (increment 1.4)
 
 **Status:** Draft v0.1, for confirmation alongside the problem statement on Day 3.
 
@@ -210,3 +360,137 @@ G1–G8 hold throughout ──────────────────�
 | Sponsor | Rajiv Menon, Head of Settlement Ops | O1, O2, the Q1 definition | Pending (Day 3) |
 | Ops team lead | Priya Nair | P1–P4, Q4, G8 | Pending (Day 3) |
 | Compliance officer | Meera Iyer | O3, G1–G7 | Pending (Day 3) |
+
+---
+
+# Part 4: ROI model v1 (increment 1.6, Day 3 method)
+
+**What it covers:** the **pilot slice** from the problem statement (SSI-mismatch and allocation breaks, analyst-approved) with **option B** as the to-be. All six Day 3 parts are here: benefits, costs, assumptions, sensitivity, payback and confidence.
+**Rerun from `sdc/`:** `uv run python docs/02-value/roi_model.py`
+**Method check:** run with the deck's own inputs, the script reproduces the Day 3 worked ROI exactly: ₹46.8M benefit, ₹45.3M net, 3.2-month payback, 278% first-year ROI.
+
+## 4.1 Assumptions (every input, with source and confidence)
+
+| Input | Value | Source | Confidence |
+|---|---|---|---|
+| Breaks per day | 1,200 | Ops dashboard, Head interview | **S** |
+| Working days per year | 250 | Day 3 deck worked example | A |
+| In-scope share (SSI 28% + allocation 20%) | **48%** → 144,000 breaks/yr | Deck shares. The ops lead says ~55% (S). | S/A, conflicting |
+| Coverage: in-scope breaks that get a proposal | **80%** → 115,200/yr | The rest are exceptions (SSI-change requests, low confidence). Process map §2.2 | **A** |
+| Analyst minutes saved per assisted break | **8 min** (17 → 9 hands-on) | Process maps §2.1–2.2 | **A**, the 22-min baseline is unresolved |
+| Loaded analyst cost | **₹12/min** | Sponsor, quoting Finance. The deck assumes ₹20 (A). | **S**, unconfirmed |
+| Breaks open after T+2 (in scope) | 6% → 3% | Ageing report (S); O1 target | S / target |
+| Cost per fail (penalty + funding) | **₹0 in the base case** | Unknown. Finance to supply. | — |
+| Token cost per break (option B) | ₹1.82 | `../03-options/` §6, Day 4 teaching prices | A |
+| Platform cost per break (Flows, Lambda, logging) | ₹1.00 | Placeholder: replace from the Pricing Calculator | A |
+| Vector store floor | $500/month = ₹0.51M/yr | Day 4 deck placeholder | A |
+| Support and eval re-runs | ₹2.4M/yr (0.5 FTE) | Team estimate | A |
+| Productive hours per analyst-year | 1,800 | Used only to express capacity as FTE | A |
+| USD → INR | ₹85 | Planning rate | A |
+
+## 4.2 Costs
+
+**Build (one-time):**
+
+| Line | ₹ | Source |
+|---|---|---|
+| Team: 5 people × 3 months at ₹5 lakh/person-month (design, build, evals) | ₹7.50M | (A) to be replaced by the Platform and DevOps effort estimate |
+| Integration: batch file, SSI/trade read access, email linking | ₹1.00M | (A) |
+| Security review, red-team and the controls it asks for | ₹0.50M | (A) |
+| Training and rollout for the day-shift team | ₹1.00M | (A) |
+| **Contingency: 20%** (uncertain lines; no lower rung of estimate tried yet, per Day 4) | ₹2.00M | (A) |
+| **Total build** | **₹12.00M** | |
+
+**Run (per year, in-scope slice):**
+
+| Line | ₹/yr |
+|---|---|
+| Tokens: 144,000 breaks × ₹1.82 | ₹0.26M |
+| Platform: 144,000 × ₹1.00 | ₹0.14M |
+| Vector store floor | ₹0.51M |
+| Support and eval re-runs | ₹2.40M |
+| **Total run** | **₹3.32M** (≈ ₹0.28M a month, **₹23 per in-scope break**) |
+
+> The run cost per break (₹23) is far above the ₹5 in O2 (Part 3, §4). The difference is **fixed support and the floors, not tokens**: tokens are only ₹1.82. Spreading the fixed costs over more breaks, by scaling to the night shift and more break types, is the main lever.
+
+## 4.3 Benefits, labelled by kind
+
+| Benefit | Kind (Day 3) | Per year | How it becomes ₹ | Source |
+|---|---|---|---|---|
+| **15,360 analyst-hours released** (≈ **8.5 FTE**): 115,200 assisted breaks × 8 min | **Capacity released** | **₹11.06M** at ₹12/min | Only if the time is used. The plan is to **absorb growth from the shorter settlement cycle** and cut escalations. **Not headcount**, which is out of scope (problem statement). | Process maps; sponsor |
+| Overtime or contractor hours that stop | **Cash saved** | **₹0 (not assumed)** | Ask the ops lead whether overtime is used at cut-off | Unknown |
+| **About 4,320 fewer in-scope breaks a year open after T+2** (6% → 3%) | **Loss avoided** | **₹0 in the base case.** **₹8.6M** at a placeholder of ₹2,000 per fail. | Penalties and funding cost: Finance to supply | Ageing report (S); O1 |
+| Fewer SSI near-misses (2–3 a quarter) | Loss avoided | Not valued | One wrong-account payment could exceed the whole build. A tail risk, not an average. | Compliance (S) |
+| Fewer avoidable escalations (35% → ≤ 25%) | Capacity released (seniors) | Not valued separately (partly inside the 8 min) | Senior time freed | Head; ticket tags |
+
+> **Time is not cash** (Day 3). The base case counts **only released capacity**, and labels it as capacity. It counts no cash saving and no avoided losses until Finance gives us real numbers.
+
+## 4.4 Result: base case
+
+| | Value |
+|---|---|
+| Benefit (capacity only) | ₹11.06M/yr |
+| Run cost | ₹3.32M/yr |
+| **Net benefit** | **₹7.74M/yr** (≈ ₹0.65M a month) |
+| Build (with 20% contingency) | ₹12.00M |
+| **Payback** = build ÷ net benefit per month | **18.6 months** |
+| **First-year ROI** = (net − build) ÷ build | **−35%** |
+| **3-year ROI** = (3 × net − build) ÷ build | **+94%** |
+
+**Reading:**
+- On **conservative inputs**, the pilot slice pays back in about **1.5 years**: capacity only, ₹12/min, 48% in scope.
+- It does not pay back within year one.
+- The deck's worked example (3-month payback) assumed ₹20/min across the **whole desk** and ignored support costs.
+- **At full-desk scale** (all six types, the deck's 7.8 min average, same costs), payback is **5.9 months** and first-year ROI is 103%. The fixed costs are then spread over more than twice the volume.
+- **The slice is the proof step, not the business case on its own.** The value story must say so plainly.
+
+## 4.5 Sensitivity line (one input at a time)
+
+| Change | Base → low/high case | Net/yr | Payback (months) | ROI yr 1 | ROI 3 yr |
+|---|---|---|---|---|---|
+| **Base case** | | **₹7.74M** | **18.6** | **−35%** | **+94%** |
+| **Analyst cost per minute** | ₹12 → **₹20** (deck) | ₹15.12M | **9.5** | +26% | +278% |
+| Analyst cost per minute | ₹12 → ₹10 | ₹5.90M | 24.4 | −51% | +47% |
+| Coverage of in-scope breaks | 80% → 60% | ₹4.98M | 28.9 | −59% | +24% |
+| **Minutes saved per assisted break** | 8 → **5** (review slower than mapped) | ₹3.60M | **40.0** | −70% | **−10%** |
+| In-scope share | 48% → 55% (ops lead) | ₹9.30M | 15.5 | −23% | +132% |
+| Build cost | ₹12M → ₹20M (with contingency) | ₹7.74M | 31.0 | −61% | +16% |
+| **Loss avoided added** | ₹0 → ₹2,000 per fail (placeholder) | ₹16.38M | **8.8** | +37% | +310% |
+
+**What moves the answer most:**
+1. **Minutes saved per assisted break.** At 5 minutes instead of 8, the slice does not pay back within 3 years. **Measure review time in the Sprint 2 demo first.**
+2. **Analyst cost per minute** (₹12 vs ₹20) halves or doubles payback. Day 3 says to "check it with the client first", and Finance confirmation is already a Day 3 blocker.
+3. **Cost per fail.** Even a modest ₹2,000 per fail brings payback under 9 months. **Ask Finance for the penalty and funding cost figures.**
+
+---
+
+# Part 5: Value narrative (Day 3: one page, one minute, no model names)
+
+| Beat | Narrative |
+|---|---|
+| **TODAY**, the numbers that hurt | About **1,200 breaks a day** reach the desk. Each takes about **22 minutes** on the ticket and **15–17 minutes of hands-on work**, most of it re-checking the same facts in three systems and a shared mailbox. About **35% are escalated**, and **1 in 10 messages** is corrected by a senior before it goes out. |
+| **COST**, what waiting costs | About **6% of breaks are still open after T+2** and become fails: penalties, funding cost, and clients who call the Head of Settlement Ops before his team does. **Two or three times a quarter**, an unverified change of account sent by email nearly results in a payment to the wrong account. The shorter settlement cycle makes all of this worse. |
+| **CHANGE**, what is different | For SSI-mismatch and allocation breaks, about half the volume, the evidence for each break is gathered automatically: the trade, the standing instructions, the linked emails and the right procedure section. Analysts receive a **proposed resolution and a draft message, with their sources shown**. **A named analyst approves, edits or rejects every message and every settlement instruction**, a checker still applies four-eyes, and every decision is recorded for audit. |
+| **PROOF**, how we will know | **Minutes per break** 22 → 11 (floor 16), on a weekly timed sample. **Breaks open after T+2** 6% → 3%, pilot desk vs the rest. **Avoidable escalations** 35% → 25%. **Unapproved messages and writes: zero, every run**: one breach stops the release. |
+| **ASK**, what we need to start | **A 12-week pilot** on SSI-mismatch and allocation breaks for the **day-shift team**, with a build budget of **₹12M including 20% contingency** and a run cost of about **₹0.28M a month**. On conservative numbers it pays back in about **19 months on this slice alone**, or about **6 months once extended to the whole desk**. To firm this up we need three things: **Finance's loaded analyst cost and cost-per-fail figures**, **an introduction to InfoSec** for access to emails linked to breaks, and **compliance's four-eyes policy extract**. |
+
+### Outputs vs outcomes (Day 3: sponsors fund outcomes)
+
+| Output (what we build) | Outcome (what the sponsor gets) | Measure |
+|---|---|---|
+| Proposals with cited procedures | Faster resolution | Minutes per break (P1) |
+| Evidence gathered automatically | Fewer avoidable escalations | Escalation rate (P3) |
+| Drafts an analyst approves | Fewer fails | Breaks open after T+2 (O1) |
+| Approval step and audit trail | No unsafe writes | Unapproved messages/writes = 0 (G1, G2) |
+
+**Where this story goes:** this narrative and the ROI are the first draft of the **Day 19 executive readout**, which covers before and after, cost per break, what it does not do, risks and controls, and the pilot-to-scale roadmap.
+
+### Open before the sponsor sees this
+
+| Unknown | Moves | Who | By |
+|---|---|---|---|
+| Loaded analyst cost per minute (₹12 vs ₹20) | Payback 18.6 ↔ 9.5 months | Finance via sponsor | Day 3 |
+| Measured review time per assisted break | Payback 18.6 → 40 months if 5 min | Ops lead, Sprint 2 demo | Sprint 2 |
+| Cost per fail (penalty + funding) | Adds up to ₹8.6M/yr loss avoided | Finance | Sprint 1 review |
+| What the 22-min ticket field measures | The baseline behind every saving | Ticket baseline check | Day 3 |
+| Build effort estimate | Payback 18.6 → 31 months at ₹20M | Platform and DevOps | Day 5 |

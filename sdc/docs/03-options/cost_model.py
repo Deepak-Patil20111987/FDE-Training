@@ -9,7 +9,11 @@ Prices are the Day 4 deck teaching numbers (slide 41). Replace them with the Pri
 Calculator figures for the approved region before relying on any result.
 """
 
+import csv
+import json
+import statistics
 from dataclasses import dataclass, field
+from pathlib import Path
 
 # ---------------------------------------------------------------- assumptions
 BREAKS_PER_DAY = 1_200  # (S) ops dashboard, Day 2 interviews
@@ -343,6 +347,167 @@ def main() -> None:
         print(f"| {o} | {change} | {new - base:+,.0f} | {new:,.0f} |")
     a, b = reconcile_with_deck()
     print(f"\nDeck reconciliation: A ${a:,.0f} (deck $950), B ${b:,.0f} (deck $666)")
+    print_calibration()
+
+
+# ---------------------------------------------------------------- calibration to the data pack
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+CHARS_PER_TOKEN = 4  # Day 4 deck rule of thumb; the model's usage field gives the true count
+BREAK_VISIBLE = ["break_id", "trade_id", "counterparty_id", "source", "description"]
+TRADE_VISIBLE = [
+    "trade_id",
+    "trade_date",
+    "settlement_date",
+    "isin",
+    "security_name",
+    "asset_class",
+    "side",
+    "quantity",
+    "price",
+    "currency",
+    "counterparty_id",
+    "is_block",
+    "accounts",
+]
+
+
+def _rows(name: str) -> list[dict]:
+    with (DATA_DIR / name).open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def measure_pack() -> dict[str, float]:
+    """Token sizes (chars/4) of what each step would actually see, from data/*.csv."""
+    trades, ssis, breaks = _rows("trades.csv"), _rows("ssi.csv"), _rows("breaks.csv")
+
+    def tok(text: str) -> float:
+        return len(text) / CHARS_PER_TOKEN
+
+    emails = [tok(b["counterparty_email"]) for b in breaks if b["counterparty_email"]]
+    return {
+        "break": statistics.mean(tok(json.dumps({k: b[k] for k in BREAK_VISIBLE})) for b in breaks),
+        "trade": statistics.mean(tok(json.dumps({k: t[k] for k in TRADE_VISIBLE})) for t in trades),
+        "ssi": statistics.mean(tok(json.dumps({**s, "account": "[REDACTED]"})) for s in ssis),
+        "email_when_present": statistics.mean(emails),
+        "email_share": len(emails) / len(breaks),
+        "draft_share": sum(b["draft_sent"] == "Y" for b in breaks) / len(breaks),
+        "allocation_share": sum(b["break_type"] == "missing_or_wrong_allocation" for b in breaks)
+        / len(breaks),
+        "complex_share": sum(
+            b["break_type"] in ("insufficient_securities", "corporate_action_impact") for b in breaks
+        )
+        / len(breaks),
+        "sop_corpus": sum(tok(p.read_text(encoding="utf-8")) for p in (DATA_DIR / "sops").glob("*.md")),
+        "tickets": len(breaks),
+    }
+
+
+def calibrated_options(m: dict[str, float]) -> list[Option]:
+    """B and C with measured break/tool/draft inputs; instructions, SOP text and email length stay (A).
+
+    Synthetic emails are short templates and the 3 SOPs are stubs (3 of 40), so email length keeps the
+    (A) allowance of 300 tokens and retrieved SOP text keeps 3,000 tokens.
+    """
+    email = 300 * m["email_share"]  # (A) allowance per email x (M) share of breaks with an email
+    brk = round(m["break"] + email)
+    trade, ssi = round(m["trade"]), round(m["ssi"])
+    answer_share = 1 - m["allocation_share"]
+    b = Option(
+        "B (calibrated)",
+        [
+            Step("classify (prompt node)", "small", 1_000 + brk, 50, 1.00),
+            Step("extract fields (prompt node)", "small", 1_200, 150, 0.40),
+            Step("KB retrieve (KB node)", "embed", 50, 0, answer_share),
+            Step(
+                "answer from SOP (prompt node)",
+                "large",
+                2_000 + brk + trade + ssi + 3_000,
+                400,
+                answer_share,
+                cached_prefix=2_000,
+            ),
+            Step("draft message (prompt node)", "large", 600 + brk + trade + 800, 350, m["draft_share"]),
+        ],
+    )
+    o1 = STATIC + brk
+    o2 = o1 + 300 + trade
+    o3 = o2 + 300 + ssi
+    o4 = o3 + 250 + 300
+    c = Option(
+        "C (calibrated)",
+        [
+            Step(
+                "orch 1: plan, call get_trade",
+                "large",
+                o1,
+                300,
+                1.00,
+                cached_prefix=STATIC,
+                reasoning_out=250,
+            ),
+            Step("orch 2: call get_ssi", "large", o2, 300, 1.00, cached_prefix=STATIC, reasoning_out=250),
+            Step(
+                "orch 3: call knowledge base", "large", o3, 250, 1.00, cached_prefix=STATIC, reasoning_out=200
+            ),
+            Step("KB response generation", "large", 3_500, 300, 1.00),
+            Step("KB query embedding", "embed", 50, 0, 1.00),
+            Step("orch 4: propose + draft", "large", o4, 750, 1.00, cached_prefix=STATIC, reasoning_out=300),
+            Step(
+                "orch 5-6: extra tool turns",
+                "large",
+                o4 + 750,
+                300,
+                m["complex_share"] * 2,
+                cached_prefix=STATIC,
+                reasoning_out=250,
+            ),
+            Step(
+                "orch 7: resume after approval",
+                "large",
+                o4 + 850,
+                150,
+                m["draft_share"],
+                cached_prefix=STATIC,
+                reasoning_out=50,
+            ),
+        ],
+    )
+    return [OPTION_A, b, c]
+
+
+def pack_workloads(opts: list[Option], m: dict[str, float]) -> list[tuple[str, float, float, float]]:
+    """Cost of running each option over the data pack: (option, backtest $, evals $/month, batch evals)."""
+    out = []
+    for o in opts:
+        pb = o.per_break()
+        backtest = pb * m["tickets"]  # every ticket in breaks.csv once
+        evals = pb * 40 * 20  # 40-case golden set x ~20 PR runs a month
+        out.append((o.name, backtest, evals, evals * BATCH_DISCOUNT))
+    return out
+
+
+def print_calibration() -> None:
+    m = measure_pack()
+    print("\n### Measured from the data pack (chars / 4)\n")
+    for k, v in m.items():
+        print(f"| {k} | {v:,.3f} |" if v < 1 else f"| {k} | {v:,.0f} |")
+    print("\n### Calibrated results vs base\n")
+    for base, cal in zip(OPTIONS, calibrated_options(m), strict=True):
+        print(
+            f"| {base.name[:2]} | base ${base.monthly():,.0f} | calibrated ${cal.monthly():,.0f} "
+            f"(uncached ${cal.monthly(False):,.0f}) | ${cal.per_break():.4f}/break = "
+            f"INR {cal.per_break() * USD_TO_INR:.2f} |"
+        )
+    for name, cal in [("B", calibrated_options(m)[1]), ("C", calibrated_options(m)[2])]:
+        print(f"\n#### {name} calibrated steps\n")
+        for s in cal.steps:
+            print(
+                f"| {s.name} | {s.model} | {s.tokens_in:,.0f} | {s.tokens_out:,} | {s.cached_prefix:,} "
+                f"| {s.calls_per_break:.2f} | {s.monthly_cost():,.2f} |"
+            )
+    print("\n### Workloads on the pack (calibrated)\n")
+    for name, backtest, evals, batch in pack_workloads(calibrated_options(m), m):
+        print(f"| {name[:2]} | ${backtest:,.2f} | ${evals:,.2f} | ${batch:,.2f} |")
 
 
 if __name__ == "__main__":
